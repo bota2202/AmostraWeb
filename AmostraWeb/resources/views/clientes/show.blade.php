@@ -88,21 +88,23 @@
         <h2>
             <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i> Últimos pedidos
             @permite('pedidos', 'criar')
-            <a class="h3-acao" href="{{ route('pedidos.create') }}"><i class="fa-solid fa-plus" aria-hidden="true"></i> Novo pedido</a>
+            <a class="h3-acao" href="{{ route('pedidos.create', ['cliente_id' => $cliente->id]) }}"><i class="fa-solid fa-plus" aria-hidden="true"></i> Novo pedido</a>
             @endpermite
         </h2>
         @if ($pedidos->isEmpty())
         <p class="texto-vazio">Este cliente ainda não possui pedidos.</p>
         @else
         <table>
+            <caption class="sr-only">Últimos pedidos do cliente</caption>
             <thead>
                 <tr>
-                    <th>Código</th>
-                    <th>Emissão</th>
-                    <th>Estabelecimento</th>
-                    <th>Representante</th>
-                    <th>Status</th>
-                    <th>Ações</th>
+                    <th scope="col">Código</th>
+                    <th scope="col">Envio</th>
+                    <th scope="col">Estabelecimento</th>
+                    <th scope="col">Vendedor</th>
+                    <th scope="col">Amostras</th>
+                    <th scope="col">Situação</th>
+                    <th scope="col" class="acoes">Ações</th>
                 </tr>
             </thead>
             <tbody>
@@ -111,10 +113,11 @@
                     <td class="centro">{{ $pedido->codigo }}</td>
                     <td class="centro">{{ $pedido->data_emissao->format('d/m/Y') }}</td>
                     <td>{{ $pedido->estabelecimento->razao_social }}</td>
-                    <td class="centro">{{ $pedido->user->codigo_usuario }}</td>
-                    <td class="centro"><span class="status status-{{ $pedido->status }}">{{ \App\Models\Pedido::STATUS[$pedido->status] }}</span></td>
+                    <td>{{ $pedido->user->name }}</td>
+                    <td class="centro">{{ $pedido->amostras_count }}</td>
+                    <td class="centro"><span class="status status-{{ $pedido->status }}">{{ $pedido->status_nome }}</span></td>
                     <td class="acoes">
-                        <a href="{{ route('pedidos.show', $pedido) }}" title="Ver detalhes"><i class="fa-solid fa-eye" aria-hidden="true"></i><span class="sr-only">Ver detalhes</span></a>
+                        <a href="{{ route('pedidos.show', $pedido) }}" title="Ver pedido {{ $pedido->codigo }}"><i class="fa-solid fa-eye" aria-hidden="true"></i><span class="sr-only">Ver pedido {{ $pedido->codigo }}</span></a>
                     </td>
                 </tr>
                 @endforeach

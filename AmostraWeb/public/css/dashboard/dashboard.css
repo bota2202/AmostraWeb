@@ -1,13 +1,12 @@
 @import url('../layout/root.css');
 
-
 /* =========================
-   CARDS DE RESUMO
+   NÚMEROS DO DIA
    ========================= */
 
 .cards-resumo {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 14px;
     list-style: none;
     margin: 0;
@@ -21,17 +20,18 @@
     height: 100%;
     padding: 16px 18px;
     border: 1.5px solid var(--cinza-borda);
-    border-radius: 10px;
+    border-radius: 12px;
     text-decoration: none;
     color: var(--cinza-texto);
     font-size: 0.85rem;
     line-height: 1.3;
-    transition: border-color 0.15s ease, transform 0.15s ease;
+    transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
 }
 
 .card-resumo:hover {
     border-color: var(--laranja-marca);
     transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(13, 59, 102, 0.08);
 }
 
 .card-resumo strong {
@@ -66,55 +66,328 @@
     font-size: 1.15rem;
 }
 
-.icone-resumo.azul {
-    background-color: var(--azul-info-fundo);
-    color: var(--azul-info);
-}
-
-.icone-resumo.vermelho {
-    background-color: var(--vermelho-fundo);
-    color: var(--vermelho);
-}
-
-.icone-resumo.laranja {
-    background-color: var(--alerta-fundo);
-    color: var(--alerta-texto);
-}
-
-.icone-resumo.cinza {
-    background-color: var(--neutro-fundo);
-    color: var(--neutro-texto);
-}
+.icone-resumo.azul { background-color: var(--azul-info-fundo); color: var(--azul-info); }
+.icone-resumo.vermelho { background-color: var(--vermelho-fundo); color: var(--vermelho); }
+.icone-resumo.laranja { background-color: var(--alerta-fundo); color: var(--alerta-texto); }
+.icone-resumo.cinza { background-color: var(--neutro-fundo); color: var(--neutro-texto); }
 
 /* =========================
-   PAINÉIS
+   PAINÉIS (grade de 6 colunas)
    ========================= */
 
 .paineis {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 20px;
     padding: 24px;
-    align-items: start;
 }
 
-.painel-largo {
-    grid-column: 1 / -1;
+.painel {
+    grid-column: span 2;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    border: 1.5px solid var(--cinza-borda);
+    border-radius: 12px;
+    overflow: hidden;
 }
 
-/* barras de status */
+.painel-2 { grid-column: span 4; }
+.painel-metade { grid-column: span 3; }
+.painel-largo { grid-column: 1 / -1; }
+
+/* sem o painel de vendedores (perfil vendedor), status e produtos dividem a linha */
+.paineis:not(:has(.painel-vendedores)) .painel-terco { grid-column: span 3; }
+
+.painel > h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    padding: 14px 20px;
+    background-color: var(--cinza-claro);
+    border-bottom: 1.5px solid var(--cinza-borda);
+    color: var(--azul-marca);
+    font-size: 0.98rem;
+    font-weight: 600;
+}
+
+.painel > h2 > i {
+    color: var(--laranja-texto);
+}
+
+.painel-acao {
+    margin-left: auto;
+    color: var(--laranja-texto);
+    font-size: 0.85rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.painel-acao:hover {
+    color: var(--laranja-texto-escuro);
+}
+
+.painel .texto-vazio {
+    margin: 0;
+    padding: 20px;
+    color: var(--cinza-texto);
+}
+
+.painel-rodape {
+    margin: auto 0 0;
+    padding: 10px 20px 14px;
+    color: var(--cinza-texto);
+    font-size: 0.82rem;
+}
+
+/* =========================
+   GRÁFICO DE COLUNAS (amostras por mês)
+   ========================= */
+
+.grafico-colunas {
+    display: flex;
+    align-items: stretch;
+    gap: 14px;
+    height: 220px;
+    padding: 20px 24px 0;
+}
+
+.coluna {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+    min-width: 0;
+}
+
+.coluna-total {
+    color: var(--azul-marca);
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.coluna-pilha {
+    display: flex;
+    flex-direction: column;
+    width: min(56px, 100%);
+    min-height: 4px;
+    border-radius: 8px 8px 3px 3px;
+    overflow: hidden;
+}
+
+.coluna-pilha .segmento {
+    display: block;
+    min-height: 3px;
+}
+
+.coluna-rotulo {
+    color: var(--cinza-texto);
+    font-size: 0.8rem;
+    text-transform: capitalize;
+}
+
+.segmento-aprovada { background-color: var(--verde); }
+.segmento-reprovada { background-color: #d9534f; }
+.segmento-cancelada { background-color: var(--cinza-borda-forte); }
+.segmento-em_aberto { background-color: var(--azul-marca-claro); }
+
+.legenda {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px 18px;
+    margin: 0;
+    padding: 14px 20px 18px;
+    list-style: none;
+    color: var(--neutro-texto);
+    font-size: 0.82rem;
+}
+
+.legenda li {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.marcador {
+    display: inline-block;
+    width: 11px;
+    height: 11px;
+    border-radius: 3px;
+}
+
+/* =========================
+   MEDIDOR DE APROVAÇÃO
+   ========================= */
+
+.medidor-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    padding: 22px 20px;
+}
+
+.medidor {
+    --taxa: 0;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 168px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: conic-gradient(var(--verde) calc(var(--taxa) * 1%), #f4c7c4 0);
+}
+
+/* miolo branco: transforma o círculo em anel */
+.medidor::before {
+    content: "";
+    position: absolute;
+    inset: 18px;
+    border-radius: 50%;
+    background-color: var(--branco);
+}
+
+.medidor-valor,
+.medidor-texto {
+    position: relative;
+}
+
+.medidor-valor {
+    color: var(--verde);
+    font-size: 2.3rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.medidor-texto {
+    color: var(--cinza-texto);
+    font-size: 0.85rem;
+}
+
+.medidor-detalhes {
+    display: flex;
+    gap: 26px;
+    margin: 0;
+}
+
+.medidor-detalhes div {
+    text-align: center;
+}
+
+.medidor-detalhes dt {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--cinza-texto);
+    font-size: 0.82rem;
+}
+
+.medidor-detalhes dd {
+    margin: 2px 0 0;
+    color: var(--texto);
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+/* =========================
+   LISTAS (prazos e solicitações)
+   ========================= */
+
+.lista-painel {
+    margin: 0;
+    padding: 6px 10px 10px;
+    list-style: none;
+}
+
+.lista-painel li + li {
+    border-top: 1px solid var(--cinza-borda);
+}
+
+.item-painel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 10px;
+    border-radius: 8px;
+    color: var(--texto);
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+.item-painel:hover {
+    background-color: var(--cinza-claro);
+}
+
+.item-principal {
+    min-width: 0;
+}
+
+.item-principal strong {
+    color: var(--azul-marca);
+}
+
+.item-painel .texto-secundario {
+    display: block;
+    color: var(--cinza-texto);
+    font-size: 0.8rem;
+}
+
+.prazo-etiqueta {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    padding: 4px 10px;
+    border-radius: 8px;
+    background-color: var(--azul-info-fundo);
+    color: var(--azul-info);
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.prazo-etiqueta.urgente {
+    background-color: var(--alerta-fundo);
+    color: var(--alerta-texto);
+}
+
+.prazo-etiqueta.vencido {
+    background-color: var(--vermelho-fundo);
+    color: var(--vermelho);
+}
+
+.prazo-etiqueta .texto-secundario {
+    color: inherit;
+    font-weight: 400;
+    opacity: 0.85;
+}
+
+/* =========================
+   BARRAS DE STATUS
+   ========================= */
+
 .barras {
     list-style: none;
     margin: 0;
-    padding: 14px 20px 6px;
+    padding: 14px 16px 6px;
 }
 
 .barra-linha {
     display: grid;
-    grid-template-columns: 100px minmax(0, 1fr) 80px;
+    grid-template-columns: 96px minmax(0, 1fr) 40px;
     align-items: center;
     gap: 12px;
-    padding: 6px 4px;
+    padding: 7px 6px;
     border-radius: 6px;
     color: var(--texto);
     text-decoration: none;
@@ -126,7 +399,8 @@
 }
 
 .barra-trilho {
-    height: 12px;
+    display: block;
+    height: 10px;
     border-radius: 999px;
     background-color: var(--neutro-fundo);
     overflow: hidden;
@@ -149,44 +423,174 @@
     font-weight: 600;
 }
 
-.texto-secundario-inline {
-    color: var(--cinza-texto);
-    font-weight: 400;
-    font-size: 0.8rem;
-}
+/* =========================
+   RANKING DE PRODUTOS
+   ========================= */
 
-.indicador-aprovacao {
-    display: flex;
-    align-items: baseline;
-    gap: 10px;
-    margin: 6px 20px 18px;
-    padding: 12px 16px;
-    border-radius: 8px;
-    background-color: var(--verde-fundo);
-    color: var(--verde);
-}
-
-.indicador-aprovacao p {
+.ranking {
     margin: 0;
+    padding: 8px 16px 14px;
+    list-style: none;
 }
 
-.indicador-numero {
-    font-size: 1.6rem;
+.ranking li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 9px 4px;
+}
+
+.ranking li + li {
+    border-top: 1px solid var(--cinza-borda);
+}
+
+.ranking-posicao {
+    flex: none;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--azul-info-fundo);
+    color: var(--azul-marca);
+    font-size: 0.8rem;
     font-weight: 700;
 }
 
-@media (max-width: 1100px) {
+.ranking li:first-child .ranking-posicao {
+    background-color: var(--laranja-marca);
+    color: var(--azul-marca-escuro);
+}
+
+.ranking-nome {
+    flex: 1;
+    min-width: 0;
+    font-size: 0.86rem;
+    overflow-wrap: anywhere;
+}
+
+.ranking-nome .texto-secundario,
+.ranking-valor .texto-secundario {
+    display: block;
+    color: var(--cinza-texto);
+    font-size: 0.78rem;
+}
+
+.ranking-valor {
+    flex: none;
+    color: var(--azul-marca);
+    font-weight: 700;
+    text-align: right;
+}
+
+/* =========================
+   TABELA DE VENDEDORES
+   ========================= */
+
+.painel table.tabela-painel {
+    width: 100%;
+    margin: 0;
+    border: none;
+    box-shadow: none;
+}
+
+.tabela-painel th,
+.tabela-painel td {
+    font-size: 0.86rem;
+}
+
+.taxa-linha {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+}
+
+.taxa-linha .barra-trilho {
+    flex: 1;
+    min-width: 40px;
+}
+
+/* =========================
+   ATIVIDADE RECENTE
+   ========================= */
+
+.atividades {
+    padding: 4px 10px 8px;
+}
+
+/* =========================
+   TELAS MENORES
+   ========================= */
+
+@media (max-width: 1250px) {
+    .cards-resumo {
+        grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    }
+
     .paineis {
-        grid-template-columns: minmax(0, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .painel,
+    .painel-metade,
+    .paineis:not(:has(.painel-vendedores)) .painel-terco {
+        grid-column: span 1;
+    }
+
+    .painel-2,
+    .painel-largo {
+        grid-column: 1 / -1;
     }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 760px) {
     .cards-resumo {
-        padding: 16px 16px 0;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        padding: 16px 14px 0;
+    }
+
+    .cards-resumo li:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+    }
+
+    .card-resumo {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        padding: 12px 14px;
+    }
+
+    .icone-resumo {
+        width: 34px;
+        height: 34px;
+        font-size: 0.95rem;
+    }
+
+    .card-resumo strong {
+        font-size: 1.45rem;
     }
 
     .paineis {
-        padding: 16px;
+        grid-template-columns: minmax(0, 1fr);
+        padding: 16px 14px;
+    }
+
+    .painel,
+    .painel-metade,
+    .painel-2,
+    .paineis:not(:has(.painel-vendedores)) .painel-terco {
+        grid-column: 1 / -1;
+    }
+
+    .grafico-colunas {
+        gap: 8px;
+        padding: 16px 14px 0;
+    }
+
+    .item-painel {
+        align-items: flex-start;
     }
 }

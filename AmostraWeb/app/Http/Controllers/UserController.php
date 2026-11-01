@@ -98,6 +98,16 @@ class UserController extends Controller
      */
     public function update(UpdateUserRequest $request, User $usuario)
     {
+        $cargo = $request->validated('cargo');
+
+        if ($cargo !== $usuario->cargo && $usuario->is($request->user())) {
+            return back()->withInput()->withErrors(['cargo' => 'Você não pode alterar o seu próprio cargo.']);
+        }
+
+        if ($cargo !== 'gestor' && $usuario->estabelecimentosGeridos()->exists()) {
+            return back()->withInput()->withErrors(['cargo' => 'Este usuário é gestor de estabelecimento. Escolha outro gestor para o estabelecimento antes de mudar o cargo.']);
+        }
+
         $usuario->update($request->validated());
         return redirect()->route('usuarios.show', $usuario)->with('success', 'Usuário '.$usuario->codigo_usuario.' atualizado.');
     }
@@ -137,10 +147,12 @@ class UserController extends Controller
         $possuiVinculos = $usuario->pedidos()->exists()
             || $usuario->solicitacoesPrazo()->exists()
             || $usuario->aprovacoesPrazo()->exists()
-            || $usuario->estabelecimentosGeridos()->exists();
+            || $usuario->estabelecimentosGeridos()->exists()
+            // quem já usou o sistema tem ações no log, que não podem perder o autor
+            || $usuario->logs()->exists();
 
         if ($possuiVinculos) {
-            return back()->with('error', 'Não é possível excluir: o usuário possui pedidos, solicitações ou estabelecimentos vinculados. Inative-o em vez de excluir.');
+            return back()->with('error', 'Não é possível excluir: o usuário já tem pedidos, solicitações, estabelecimentos ou ações registradas no log. Inative-o em vez de excluir.');
         }
 
         $codigo=$usuario->codigo_usuario;
@@ -150,6 +162,6 @@ class UserController extends Controller
             $usuario->delete();
         });
 
-        return redirect('/usuarios')->with('success','Usuário de código '.$codigo.' excluído com sucesso');
+        return redirect()->route('usuarios.index')->with('success', 'Usuário '.$codigo.' excluído.');
     }
 }

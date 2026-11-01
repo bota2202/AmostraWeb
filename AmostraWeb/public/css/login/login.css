@@ -249,3 +249,18 @@ body.form-longo main {
 body.form-longo main > section#section_direita_login {
     grid-template-rows: 32px 1fr 32px;
 }
+
+/* modo demonstração: código de redefinição de senha na tela */
+.mensagem_demo {
+    background-color: var(--azul-info-fundo);
+    color: var(--azul-marca);
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    margin: 0 0 16px 0;
+}
+
+.codigo_demo {
+    letter-spacing: 3px;
+    font-size: 1.05rem;
+}

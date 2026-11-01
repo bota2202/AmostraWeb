@@ -52,6 +52,7 @@
             @yield('conteudo')
         </section>
     </main>
+    @include('partials.sandbox')
     <script src="{{ asset('js/app.js') }}"></script>
 </body>
 

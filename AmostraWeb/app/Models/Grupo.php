@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 
 /**
  * Grupo de permissões (ex.: "Vendedores").
- * Todos os membros recebem as permissões do grupo, somadas às próprias.
+ * Os membros recebem as permissões do grupo (é a única forma de dar permissões).
  */
 class Grupo extends Model
 {

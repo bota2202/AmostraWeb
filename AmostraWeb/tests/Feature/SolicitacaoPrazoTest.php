@@ -52,6 +52,18 @@ class SolicitacaoPrazoTest extends TestCase
         $this->assertSame(0, Solicitacao_Prazo::count());
     }
 
+    public function test_administrador_nao_decide_a_propria_solicitacao(): void
+    {
+        $admin = $this->criarUsuario('admin');
+        $amostra = $this->criarPedido($this->criarUsuario('representante'))->amostras->first();
+        $solicitacao = $this->solicitar($amostra, $admin);
+
+        $this->assertSame(0, Solicitacao_Prazo::query()->aguardandoDecisaoDe($admin)->count());
+
+        $this->actingAs($admin)->put(route('solicitacoes-prazo.update', $solicitacao), ['situacao' => 'aprovada'])
+            ->assertSessionHas('error', 'Você não pode decidir a sua própria solicitação.');
+        $this->assertSame('pendente', $solicitacao->fresh()->situacao);
+    }
     public function test_vendedor_nao_aprova_mesmo_com_a_permissao(): void
     {
         $vendedor = $this->criarUsuario('representante', permissoes: [...$this->permissoesVendedor(), 'solicitacoes_prazo' => '*']);

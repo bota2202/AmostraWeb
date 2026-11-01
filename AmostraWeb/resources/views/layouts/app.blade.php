@@ -45,8 +45,8 @@
                 @endphp
 
                 @if ($secao['titulo'])
-                {{-- categoria expansível: abre sozinha quando a página atual está nela --}}
-                <details class="menu-grupo" data-menu-grupo="{{ \Illuminate\Support\Str::slug($secao['titulo']) }}" @if ($temAtivo) open data-ativo @endif>
+                {{-- categoria expansível: começa aberta; a da página atual nunca fecha sozinha --}}
+                <details class="menu-grupo" data-menu-grupo="{{ \Illuminate\Support\Str::slug($secao['titulo']) }}" open @if ($temAtivo) data-ativo @endif>
                     <summary class="menu-secao">
                         {{ $secao['titulo'] }}
                         @if ($alertas > 0)
@@ -87,6 +87,8 @@
         @endif
         @yield('content')
     </main>
+
+    @include('partials.sandbox')
 
     <script src="{{ asset('js/app.js') }}"></script>
     @stack('scripts')

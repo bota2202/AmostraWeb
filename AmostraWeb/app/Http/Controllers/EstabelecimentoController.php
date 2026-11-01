@@ -42,9 +42,8 @@ class EstabelecimentoController extends Controller
      */
     public function create()
     {
-        $gestores=User::where('cargo','gestor')->get();
         return view('estabelecimentos.create',[
-            'gestores'=>$gestores,
+            'gestores'=>$this->gestores(),
         ]);
     }
 
@@ -53,8 +52,8 @@ class EstabelecimentoController extends Controller
      */
     public function store(StoreEstabelecimentoRequest $request)
     {
-        Estabelecimento::create($request->validated());
-        return redirect('/estabelecimentos')->with('success','Estabelecimento criado com sucesso');
+        $estabelecimento = Estabelecimento::create($request->validated());
+        return redirect()->route('estabelecimentos.show', $estabelecimento)->with('success', 'Estabelecimento '.$estabelecimento->razao_social.' cadastrado.');
     }
 
     /**
@@ -62,6 +61,9 @@ class EstabelecimentoController extends Controller
      */
     public function show(Estabelecimento $estabelecimento)
     {
+        $estabelecimento->load(['gestor', 'users' => fn ($q) => $q->orderBy('cargo')->orderBy('name')])
+            ->loadCount(['pedidos', 'pedidos as pedidos_abertos_count' => fn (Builder $q) => $q->where('status', 'aberto')]);
+
         return view('estabelecimentos.show',[
             'estabelecimento'=>$estabelecimento,
         ]);
@@ -72,9 +74,8 @@ class EstabelecimentoController extends Controller
      */
     public function edit(Estabelecimento $estabelecimento)
     {
-        $gestores=User::where('cargo','gestor')->get();
         return view('estabelecimentos.edit',[
-            'gestores'=>$gestores,
+            'gestores'=>$this->gestores($estabelecimento->gestor_id),
             'estabelecimento'=>$estabelecimento,
         ]);
     }
@@ -85,7 +86,7 @@ class EstabelecimentoController extends Controller
     public function update(UpdateEstabelecimentoRequest $request, Estabelecimento $estabelecimento)
     {
         $estabelecimento->update($request->validated());
-        return redirect('/estabelecimentos')->with('success','Estabelecimento de id '.$estabelecimento->id.' atualizado com sucesso');
+        return redirect()->route('estabelecimentos.show', $estabelecimento)->with('success', 'Estabelecimento '.$estabelecimento->razao_social.' atualizado.');
     }
 
     /**
@@ -107,8 +108,19 @@ class EstabelecimentoController extends Controller
             return back()->with('error', 'Não é possível excluir: o estabelecimento possui usuários ou pedidos vinculados. Inative-o em vez de excluir.');
         }
 
-        $id=$estabelecimento->id;
+        $nome = $estabelecimento->razao_social;
         $estabelecimento->delete();
-        return redirect('/estabelecimentos')->with('success','Estabelecimento de id '.$id.' excluído com sucesso');
+        return redirect()->route('estabelecimentos.index')->with('success', 'Estabelecimento '.$nome.' excluído.');
+    }
+
+    /**
+     * Gestores que podem ser escolhidos (ativos, mais o atual mesmo se inativo).
+     */
+    private function gestores(?int $atual = null)
+    {
+        return User::where('cargo', 'gestor')
+            ->where(fn (Builder $q) => $q->where('status', true)->orWhere('id', $atual))
+            ->orderBy('name')
+            ->get();
     }
 }

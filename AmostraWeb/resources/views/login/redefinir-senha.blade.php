@@ -31,6 +31,12 @@
                 <p class="mensagem_sucesso" role="status">{{ session('success') }}</p>
                 @endif
 
+                @if (session('codigo_demonstracao'))
+                <p class="mensagem_demo" role="status">
+                    <strong>Modo demonstração:</strong> o e-mail não é enviado de verdade. O código é <strong class="codigo_demo">{{ session('codigo_demonstracao') }}</strong>.
+                </p>
+                @endif
+
                 <div class="campo_grupo">
                     <label for="email">E-mail</label>
                     <input type="email" id="email" name="email" required autocomplete="email"

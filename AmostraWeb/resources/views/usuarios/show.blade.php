@@ -73,7 +73,11 @@
         @else
         <div class="chips">
             @foreach ($user->grupos as $grupo)
+            @permite('permissoes')
             <a class="chip chip-grupo" href="{{ route('grupos.show', $grupo) }}"><i class="fa-solid fa-users" aria-hidden="true"></i> {{ $grupo->nome }}</a>
+            @else
+            <span class="chip chip-grupo"><i class="fa-solid fa-users" aria-hidden="true"></i> {{ $grupo->nome }}</span>
+            @endpermite
             @endforeach
         </div>
         @endif

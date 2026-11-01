@@ -196,6 +196,20 @@
     </section>
     @endif
 
+    @foreach ($evento->criadosJunto() as $titulo => $dadosItem)
+    <section class="log-card" aria-labelledby="titulo-junto-{{ $loop->index }}">
+        <h3 id="titulo-junto-{{ $loop->index }}">{{ $titulo }} <span class="log-contagem">criado na mesma ação</span></h3>
+        <dl class="log-dados">
+            @foreach ($dadosItem as $campo => $valor)
+            <div>
+                <dt>{{ $campo }}</dt>
+                <dd>{{ $valor }}</dd>
+            </div>
+            @endforeach
+        </dl>
+    </section>
+    @endforeach
+
     @if ($observacao)
     <section class="log-card" aria-labelledby="titulo-obs">
         <h3 id="titulo-obs">{{ $evento->acao() === 'login_falhou' ? 'Motivo' : 'Observação' }}</h3>

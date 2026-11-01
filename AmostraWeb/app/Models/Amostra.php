@@ -133,9 +133,12 @@ class Amostra extends Model
             throw new DomainException('A amostra '.$this->codigo.' já está '.mb_strtolower($this->status_nome).' e não pode mais ser alterada.');
         }
 
-        $this->observacaoAuditoria = $observacao;
-        $this->status = $novoStatus;
-        $this->save();
+        // a conclusão automática do pedido entra na mesma ação do log
+        Log::emLote(function () use ($novoStatus, $observacao) {
+            $this->observacaoAuditoria = $observacao;
+            $this->status = $novoStatus;
+            $this->save();
+        });
     }
 
     /**

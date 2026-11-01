@@ -21,27 +21,26 @@ class GrupoSeeder extends Seeder
         // módulo => ações ('*' = todas as ações do módulo)
         $grupos = [
             'Gestores' => [
-                'descricao' => 'Acompanham o estabelecimento, decidem solicitações de prazo e mantêm os cadastros.',
+                'descricao' => 'Acompanham o estabelecimento, decidem solicitações de prazo e consultam clientes e produtos.',
                 'cargo' => 'gestor',
                 'permissoes' => [
                     'pedidos' => '*',
                     'amostras' => '*',
                     'solicitacoes_prazo' => '*',
-                    'clientes' => ['visualizar', 'criar', 'editar', 'importar'],
-                    'produtos' => ['visualizar', 'criar', 'editar', 'importar'],
-                    'estabelecimentos' => ['visualizar'],
-                    'usuarios' => ['visualizar'],
-                    'logs' => '*',
+                    // cadastros só para consulta; estabelecimentos e administração ficam com o administrador
+                    'clientes' => ['visualizar'],
+                    'produtos' => ['visualizar'],
                 ],
             ],
             'Vendedores' => [
-                'descricao' => 'Cadastram pedidos e amostras, registram o retorno do cliente e pedem prazo.',
+                'descricao' => 'Cadastram pedidos e amostras, registram o retorno do cliente, pedem prazo e consultam clientes e produtos.',
                 'cargo' => 'representante',
                 'permissoes' => [
                     'pedidos' => '*',
                     'amostras' => ['visualizar', 'criar', 'editar', 'cancelar'],
                     'solicitacoes_prazo' => ['visualizar', 'criar', 'excluir'],
-                    'clientes' => ['visualizar', 'criar', 'editar'],
+                    // cadastros só para consulta
+                    'clientes' => ['visualizar'],
                     'produtos' => ['visualizar'],
                 ],
             ],

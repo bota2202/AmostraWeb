@@ -24,6 +24,8 @@ return Application::configure(basePath: dirname(__DIR__))
         // marca amostras com prazo vencido como "Atrasada" (RN009), no máximo a cada 10 min
         $middleware->web(append: [
             \App\Http\Middleware\AtualizarAmostrasAtrasadas::class,
+            // no sandbox o administrador só visualiza
+            \App\Http\Middleware\SomenteLeituraNoSandbox::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

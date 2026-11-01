@@ -11,7 +11,7 @@
 @section('content')
 <div class="toolbar">
     <h1>
-        <a href="{{ route('estabelecimentos.index') }}">Estabelecimentos</a> › <a href="{{ route('estabelecimentos.show',$estabelecimento) }}">#{{ $estabelecimento->id }}</a> › Editar
+        <a href="{{ route('estabelecimentos.index') }}">Estabelecimentos</a> › <a href="{{ route('estabelecimentos.show',$estabelecimento) }}">{{ $estabelecimento->razao_social }}</a> › Editar
     </h1>
     <div class="acoes-toolbar">
         <a class="botao-toolbar botao-secundario" href="{{ route('estabelecimentos.show',$estabelecimento) }}">
@@ -66,7 +66,7 @@
                         <option
                             value="{{ $gestor->id }}"
                             {{ old('gestor_id', $estabelecimento->gestor_id) == $gestor->id ? 'selected' : '' }}>
-                            #{{ $gestor->id }} - {{ $gestor->codigo_usuario }} - {{ $gestor->name }}
+                            {{ $gestor->name }} ({{ $gestor->codigo_usuario }})
                         </option>
                         @endforeach
                     </select>

@@ -38,6 +38,10 @@ Clientes e produtos são cadastros compartilhados (sem escopo).
 - **Grupos de permissões:** as permissões são liberadas **somente por grupo** (ex.: "Vendedores");
   não existe permissão dada direto ao usuário. O usuário tem a soma das permissões dos seus grupos,
   e os membros são definidos na tela do grupo.
+- **Grupos de exemplo:** *Gestores* — pedidos, amostras e solicitações de prazo; clientes e produtos
+  só para consulta; sem estabelecimentos e sem a parte de administração (usuários, permissões e logs).
+  *Vendedores* — os próprios pedidos e amostras e as solicitações de prazo; clientes e produtos só
+  para consulta.
 - **Administrador:** tem sempre todas as permissões. As demais telas e o dashboard ficam liberados
   para todos os usuários logados.
 - **Aprovação de prazo (RN008):** além da permissão "aprovar", somente o gestor do estabelecimento do
@@ -129,3 +133,39 @@ Aprovada, Reprovada e Cancelada são finais.
 - O envio do código e a troca da senha ficam no log (sem o valor da senha).
 - Envio de e-mail: configurado no `.env` (`MAIL_*`). Com `MAIL_MAILER=log`, o e-mail vai para
   `storage/logs/laravel.log` (útil em desenvolvimento).
+
+---
+
+## Dashboard (RF003 / RF004 / RF030 / RF031)
+
+- Números do dia: amostras em análise, com prazo vencido, vencendo nos próximos dias, pedidos em
+  aberto e solicitações de prazo (para decidir ou próprias). Cada número abre a lista filtrada.
+- Gráfico das amostras enviadas nos últimos 6 meses, separadas pelo resultado; taxa de aprovação
+  dos últimos 90 dias; amostras por status; produtos mais enviados.
+- Gestores e administradores veem também o desempenho de cada vendedor (amostras e taxa de aprovação).
+- Quem tem acesso aos logs vê a atividade recente.
+- Tudo respeita o escopo do usuário (RN017). Os gráficos são feitos só com HTML e CSS e têm a
+  mesma informação em tabela para leitores de tela.
+
+## Logs: uma ação, várias alterações
+
+- Os registros gravados na mesma operação ficam juntos e aparecem como **uma ação**:
+  o pedido e suas amostras ("cadastrou o pedido 000015 com 3 amostras"), o resultado da última
+  amostra e a conclusão automática do pedido, a decisão da solicitação e o novo prazo da amostra.
+- Usuários que já têm ações no log não podem ser excluídos (só inativados), para o log não perder o autor.
+
+## Dados e modo de demonstração
+
+- `php artisan migrate:fresh --seed` gera seis meses de uso simulado (`HistoricoSeeder`), passando
+  pelas regras do sistema.
+- `AMOSTRAWEB_DEMO=true` mostra o código de redefinição de senha na tela quando não há servidor de
+  e-mail. Desligado por padrão.
+
+## Sandbox (ver o sistema como outro usuário)
+
+- Só administradores. Em Usuários, cada linha tem o botão de sandbox: o sistema passa a ser visto
+  com o login, o escopo (RN017) e as permissões daquele usuário, para conferir se estão certos.
+- No sandbox é tudo só visualização: qualquer gravação é bloqueada, então nada é criado nem fica
+  no log em nome do outro usuário.
+- Uma faixa fixa mostra quem está sendo visto e o botão "Sair do sandbox", que volta ao administrador.
+- A entrada no sandbox fica no log; sair do sistema dentro do sandbox fica no log como o administrador.

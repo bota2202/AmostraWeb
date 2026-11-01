@@ -37,7 +37,7 @@
         <select name="gestor_id" id="gestor_id">
             <option value="">Sem gestor</option>
             @foreach ($gestores as $gestor)
-            <option value="{{ $gestor->id }}" @selected(old('gestor_id')==$gestor->id)>{{ $gestor->codigo_usuario }}</option>
+            <option value="{{ $gestor->id }}" @selected(old('gestor_id')==$gestor->id)>{{ $gestor->name }} ({{ $gestor->codigo_usuario }})</option>
             @endforeach
         </select>
         @error('gestor_id')

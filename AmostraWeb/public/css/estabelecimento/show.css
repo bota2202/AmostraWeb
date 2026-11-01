@@ -3,7 +3,3 @@
 #uf {
     text-transform: uppercase;
 }
-
-.label-input input {
-    text-transform: capitalize;
-}

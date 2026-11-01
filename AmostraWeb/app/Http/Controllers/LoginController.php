@@ -59,7 +59,9 @@ class LoginController extends Controller
 
     public function logout(Request $request)
     {
-        Log::registrar($request->user(), 'logout', modulo: 'autenticacao');
+        // saindo de dentro do sandbox, quem sai é o administrador
+        $quem = User::find($request->session()->get(SandboxController::SESSAO)) ?? $request->user();
+        Log::registrar($quem, 'logout', modulo: 'autenticacao', userId: $quem->id);
 
         Auth::logout();
         $request->session()->invalidate();

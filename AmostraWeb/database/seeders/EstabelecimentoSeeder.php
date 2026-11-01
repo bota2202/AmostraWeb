@@ -2,7 +2,6 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 
@@ -14,10 +13,17 @@ class EstabelecimentoSeeder extends Seeder
     public function run(): void
     {
         DB::table('estabelecimentos')->insert([
-            'razao_social'=>'Estabelecimento padrão',
-            'uf'=>'sp',
-            'cidade'=>'limeira',
-            'cnpj'=>'00.000.000/0000-01',
+            'razao_social' => 'Lojas 360 Limeira',
+            'cnpj' => '12.345.678/0003-52',
+            'uf' => 'SP',
+            'cidade' => 'Limeira',
+            'bairro' => 'Centro',
+            'rua' => 'Rua Barão de Cascalho',
+            'numero' => '410',
+            'cep' => '13480-074',
+            'status' => true,
+            'created_at' => now(),
+            'updated_at' => now(),
         ]);
 
         // Estabelecimentos de exemplo
@@ -25,8 +31,8 @@ class EstabelecimentoSeeder extends Seeder
             [
                 'razao_social' => 'Lojas 360 Campinas',
                 'cnpj' => '12.345.678/0001-90',
-                'uf' => 'sp',
-                'cidade' => 'campinas',
+                'uf' => 'SP',
+                'cidade' => 'Campinas',
                 'bairro' => 'Centro',
                 'rua' => 'Av. Francisco Glicério',
                 'numero' => '1200',
@@ -38,8 +44,8 @@ class EstabelecimentoSeeder extends Seeder
             [
                 'razao_social' => 'Lojas 360 Piracicaba',
                 'cnpj' => '12.345.678/0002-71',
-                'uf' => 'sp',
-                'cidade' => 'piracicaba',
+                'uf' => 'SP',
+                'cidade' => 'Piracicaba',
                 'bairro' => 'Vila Rezende',
                 'rua' => 'Rua Benjamin Constant',
                 'numero' => '845',

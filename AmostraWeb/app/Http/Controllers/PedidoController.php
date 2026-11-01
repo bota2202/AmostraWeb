@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StorePedidoRequest;
 use App\Http\Requests\UpdatePedidoRequest;
 use App\Models\Cliente;
+use App\Models\Log;
 use App\Models\Pedido;
 use App\Models\Produto;
 use App\Models\User;
@@ -70,7 +71,8 @@ class PedidoController extends Controller
         $responsavel = User::findOrFail($dados['user_id']);
         $this->garantirVendedorNoEscopo($request->user(), $responsavel);
 
-        $pedido = DB::transaction(function () use ($dados, $responsavel) {
+        // o pedido e as amostras aparecem no log como uma ação só
+        $pedido = Log::emLote(fn () => DB::transaction(function () use ($dados, $responsavel) {
             $pedido = Pedido::create([
                 'cliente_id' => $dados['cliente_id'],
                 'user_id' => $responsavel->id,
@@ -90,7 +92,7 @@ class PedidoController extends Controller
             }
 
             return $pedido;
-        });
+        }));
 
         $total = count($dados['amostras']);
         return redirect()->route('pedidos.show', $pedido)

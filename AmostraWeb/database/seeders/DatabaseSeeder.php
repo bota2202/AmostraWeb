@@ -2,31 +2,28 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use App\Models\Log;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
-    use WithoutModelEvents;
-
     /**
-     * Seed the application's database.
+     * Dados de demonstração.
      * Uso: php artisan migrate:fresh --seed
      */
     public function run(): void
     {
-        $this->call([
+        // cadastros base: entram direto, sem gerar logs
+        Log::semAuditoriaAutomatica(fn () => $this->call([
             EstabelecimentoSeeder::class,
             UserSeeder::class,
-
-            // dados de exemplo
             UsuarioExemploSeeder::class,
             ClienteSeeder::class,
             ProdutoSeeder::class,
-            PedidoSeeder::class,
-            AmostraSeeder::class,
-            SolicitacaoPrazoSeeder::class,
             GrupoSeeder::class,
-        ]);
+        ]));
+
+        // seis meses de uso do sistema (pedidos, amostras, prazos e logs)
+        $this->call(HistoricoSeeder::class);
     }
 }

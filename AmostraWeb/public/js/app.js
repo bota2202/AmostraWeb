@@ -34,8 +34,8 @@
     }
 
     /* ------------------------------------------------------------
-     * Categorias do menu: lembra quais o usuário deixou abertas
-     * (a categoria da página atual sempre abre)
+     * Categorias do menu: começam abertas e lembram as que o usuário fechou
+     * (a categoria da página atual sempre fica aberta)
      * ------------------------------------------------------------ */
     const CHAVE_MENU = 'amostraweb.menu-aberto';
     let abertos = {};
@@ -43,7 +43,7 @@
 
     document.querySelectorAll('[data-menu-grupo]').forEach(grupo => {
         const nome = grupo.dataset.menuGrupo;
-        if (!grupo.hasAttribute('data-ativo') && abertos[nome]) grupo.open = true;
+        if (!grupo.hasAttribute('data-ativo') && abertos[nome] === false) grupo.open = false;
 
         grupo.addEventListener('toggle', () => {
             abertos[nome] = grupo.open;

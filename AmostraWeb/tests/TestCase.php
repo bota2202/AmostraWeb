@@ -157,9 +157,8 @@ abstract class TestCase extends BaseTestCase
             'pedidos' => '*',
             'amostras' => '*',
             'solicitacoes_prazo' => '*',
-            'clientes' => '*',
-            'produtos' => '*',
-            'logs' => '*',
+            'clientes' => ['visualizar'],
+            'produtos' => ['visualizar'],
         ];
     }
 }

@@ -43,14 +43,17 @@ class LogController extends Controller
         // uma linha por ação (lote), da mais recente para a mais antiga
         $lotes = (clone $consulta)
             ->select('lote')
-            ->selectRaw('MAX(id) as ultimo_id')
+            ->selectRaw('MAX(data_hora) as ultima_data, MAX(id) as ultimo_id')
             ->groupBy('lote')
+            ->orderByDesc('ultima_data')
             ->orderByDesc('ultimo_id')
             ->paginate(self::POR_PAGINA)
             ->withQueryString();
 
         $logs = Log::with('user')->whereIn('lote', $lotes->pluck('lote'))->get();
-        $eventos = EventoLog::deLogs($logs)->sortByDesc(fn (EventoLog $e) => $e->registros->max('id'))->values();
+        $eventos = EventoLog::deLogs($logs)
+            ->sort(fn (EventoLog $a, EventoLog $b) => [$b->quando, $b->id()] <=> [$a->quando, $a->id()])
+            ->values();
 
         return view('logs.index', [
             'lotes' => $lotes,

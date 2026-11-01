@@ -139,4 +139,45 @@ class LogTest extends TestCase
             ->assertSee('Excluido LTDA')
             ->assertSee('Dados no momento da exclusão');
     }
+    public function test_pedido_com_amostras_vira_uma_acao_no_log(): void
+    {
+        $vendedor = $this->criarUsuario('representante', permissoes: $this->permissoesVendedor());
+        $admin = $this->criarUsuario('admin');
+
+        $this->actingAs($vendedor)->post('/pedidos', [
+            'cliente_id' => $this->criarCliente()->id,
+            'data_emissao' => today()->format('Y-m-d'),
+            'amostras' => [
+                ['produto_id' => $this->criarProduto(['descricao' => 'Placa Teste'])->id, 'quantidade' => 2, 'prazo_avaliacao' => today()->addDays(10)->format('Y-m-d')],
+                ['produto_id' => $this->criarProduto()->id, 'quantidade' => 1, 'prazo_avaliacao' => today()->addDays(20)->format('Y-m-d')],
+            ],
+        ]);
+
+        $this->assertSame(1, Log::where('acao', 'criar')->whereIn('tipo_registro', ['Pedido', 'Amostra'])->distinct()->count('lote'));
+
+        $this->actingAs($admin)->get('/logs?tipo=cadastros')
+            ->assertSeeInOrder(['cadastrou o pedido', '000001', 'com 2 amostras']);
+
+        $log = Log::where('tipo_registro', 'Pedido')->where('acao', 'criar')->first();
+        $this->actingAs($admin)->get(route('logs.show', $log))
+            ->assertOk()
+            ->assertSee('Amostra 000001')
+            ->assertSee('Placa Teste');
+    }
+
+    public function test_ultima_amostra_finalizada_conclui_o_pedido_na_mesma_acao(): void
+    {
+        $vendedor = $this->criarUsuario('representante', permissoes: $this->permissoesVendedor());
+        $admin = $this->criarUsuario('admin');
+        $amostra = $this->criarPedido($vendedor)->amostras->first();
+
+        $this->actingAs($vendedor)->post(route('amostras.aprovar', $amostra));
+
+        $lote = Log::where('tipo_registro', 'Amostra')->where('campo_alterado', 'status')->value('lote');
+        $this->assertTrue(Log::where('lote', $lote)->where('tipo_registro', 'Pedido')->exists());
+
+        $this->actingAs($admin)->get('/logs')
+            ->assertSee('registrou a aprovação da amostra')
+            ->assertSee('pedido '.$amostra->pedido->codigo.' concluído');
+    }
 }

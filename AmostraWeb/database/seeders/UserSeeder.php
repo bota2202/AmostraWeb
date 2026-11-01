@@ -2,7 +2,6 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 
@@ -15,10 +14,10 @@ class UserSeeder extends Seeder
     {
         DB::table('users')->insert([
             'name' => 'Otávio Saturnino da Silva',
-            'email' => 'ti5@grupogipe.com.br',
+            'email' => 'otaviosaturnino22@gmail.com',
             'cargo' => 'admin',
             'codigo_usuario' => 'otavio.silva',
-            'password' => '$2y$12$TN12B3mdglUYzx5NVmbM3.Ntyw2/T.eXFOgqNBmZ0cmWLl0J4.3x2',
+            'password' => '$2y$12$2ulto/QKDGrEGlIbfuypV.GPfFmxEctqdB4LR9G9drB.Fk55WNd9G',
             'estabelecimento_id'=>'1',
         ]);
     }

@@ -59,6 +59,11 @@ class RedefinirSenhaController extends Controller
             Mail::to($usuario->email)->send(new CodigoRedefinicaoSenha($usuario, $codigo, self::VALIDADE_MINUTOS));
 
             Log::registrar($usuario, 'senha_codigo', observacao: 'Código de redefinição de senha enviado por e-mail', modulo: 'autenticacao', userId: $usuario->id);
+
+            // demonstração sem servidor de e-mail: o código aparece na tela
+            if (config('amostraweb.demonstracao') && config('mail.default') === 'log') {
+                $request->session()->flash('codigo_demonstracao', $codigo);
+            }
         }
 
         $request->session()->put('redefinir_senha_email', $email);

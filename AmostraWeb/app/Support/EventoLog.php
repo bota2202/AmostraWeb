@@ -55,6 +55,7 @@ class EventoLog
         'login_falhou' => ['exclusao', 'fa-user-lock'],
         'senha_codigo' => ['sessao', 'fa-envelope'],
         'senha_redefinida' => ['status', 'fa-key'],
+        'sandbox' => ['acesso', 'fa-user-secret'],
     ];
 
     /**
@@ -64,7 +65,7 @@ class EventoLog
         'cadastros' => ['Cadastros', ['criar']],
         'alteracoes' => ['Alterações', ['editar', 'alterar_status', 'permissoes', 'membros']],
         'exclusoes' => ['Exclusões', ['excluir']],
-        'acessos' => ['Entradas e senhas', ['login', 'logout', 'login_falhou', 'senha_codigo', 'senha_redefinida']],
+        'acessos' => ['Entradas e senhas', ['login', 'logout', 'login_falhou', 'senha_codigo', 'senha_redefinida', 'sandbox']],
         'importacoes' => ['Importações do ERP', ['importar']],
     ];
 
@@ -108,10 +109,14 @@ class EventoLog
     {
         $this->registros = $registros->sortBy('id')->values();
 
+        // o primeiro registro gravado é o que originou a ação (ex.: o pedido, e depois as amostras dele)
+        $primeiro = $this->registros->first();
+        $doPrincipal = $this->registros->filter(fn (Log $l) => self::mesmoRegistro($l, $primeiro));
+
         $this->principal = collect(self::PRIORIDADE)
-            ->map(fn ($acao) => $this->registros->firstWhere('acao', $acao))
+            ->map(fn ($acao) => $doPrincipal->firstWhere('acao', $acao))
             ->filter()
-            ->first() ?? $this->registros->first();
+            ->first() ?? $primeiro;
 
         $this->usuario = $this->principal->user;
         $this->quando = $this->principal->data_hora;
@@ -158,6 +163,56 @@ class EventoLog
         });
     }
 
+    private static function mesmoRegistro(Log $a, Log $b): bool
+    {
+        return $a->tipo_registro === $b->tipo_registro && (int) $a->registro_id === (int) $b->registro_id;
+    }
+
+    /**
+     * Registros de log do registro principal.
+     *
+     * @return Collection<int, Log>
+     */
+    private function doPrincipal(): Collection
+    {
+        return $this->registros->filter(fn (Log $l) => self::mesmoRegistro($l, $this->principal))->values();
+    }
+
+    /**
+     * Registros de log de outros registros afetados na mesma ação
+     * (amostras criadas com o pedido, prazo da amostra mudado pela solicitação...).
+     *
+     * @return Collection<int, Log>
+     */
+    public function relacionados(): Collection
+    {
+        return $this->registros->reject(fn (Log $l) => self::mesmoRegistro($l, $this->principal))->values();
+    }
+
+    /**
+     * Ex.: "amostra 000037", "pedido 000015" (de qualquer registro, mesmo excluído).
+     *
+     * @param array<string, mixed> $retrato dados gravados no log, usados se o registro não existe mais
+     */
+    public static function descreverRegistro(string $tipo, int $id, array $retrato = []): string
+    {
+        if (! isset(self::REGISTROS[$tipo])) {
+            return $tipo.' #'.$id;
+        }
+
+        [, $nome, $classe, $colunas] = self::REGISTROS[$tipo];
+        $chave = $tipo.'#'.$id;
+
+        if (! array_key_exists($chave, self::$nomesRelacionados)) {
+            $valores = $colunas ? $classe::whereKey($id)->first($colunas)?->only($colunas) : null;
+            $valores ??= array_intersect_key($retrato, array_flip($colunas));
+            $valores = array_filter((array) $valores, fn ($v) => $v !== null && $v !== '');
+            self::$nomesRelacionados[$chave] = $valores ? implode(' - ', $valores) : null;
+        }
+
+        return $nome.' '.(self::$nomesRelacionados[$chave] ?? '#'.$id);
+    }
+
     /* ------------------------------------------------------------------
      | Identificação
      * ------------------------------------------------------------------ */
@@ -174,12 +229,50 @@ class EventoLog
 
     public function categoria(): string
     {
-        return 'cat-'.(self::VISUAL[$this->acao()][0] ?? 'alteracao');
+        return 'cat-'.$this->visual()[0];
     }
 
     public function icone(): string
     {
-        return self::VISUAL[$this->acao()][1] ?? 'fa-circle-info';
+        return $this->visual()[1];
+    }
+
+    /**
+     * [cor, ícone]: o resultado de amostras e solicitações tem ícone próprio.
+     *
+     * @return array{0: string, 1: string}
+     */
+    private function visual(): array
+    {
+        $tipo = $this->principal->tipo_registro;
+        $acao = $this->acao();
+        $novo = fn (string $campo) => $this->doPrincipal()->firstWhere('campo_alterado', $campo)?->valor_novo;
+
+        if ($tipo === 'Amostra' && $acao === 'alterar_status') {
+            return match ($novo('status')) {
+                'aprovada' => ['criacao', 'fa-thumbs-up'],
+                'reprovada' => ['exclusao', 'fa-thumbs-down'],
+                'cancelada' => ['sessao', 'fa-ban'],
+                'atrasada' => ['status', 'fa-clock'],
+                default => self::VISUAL[$acao],
+            };
+        }
+
+        if ($tipo === 'Solicitacao_Prazo') {
+            return match (true) {
+                $acao === 'criar' => ['status', 'fa-calendar-plus'],
+                $acao === 'excluir' => ['sessao', 'fa-calendar-minus'],
+                $novo('situacao') === 'aprovada' => ['criacao', 'fa-calendar-check'],
+                $novo('situacao') === 'reprovada' => ['exclusao', 'fa-calendar-xmark'],
+                default => self::VISUAL[$acao] ?? ['alteracao', 'fa-pen'],
+            };
+        }
+
+        if ($tipo === 'Pedido' && $acao === 'criar') {
+            return ['criacao', 'fa-cart-plus'];
+        }
+
+        return self::VISUAL[$acao] ?? ['alteracao', 'fa-circle-info'];
     }
 
     public function acaoNome(): string
@@ -323,6 +416,8 @@ class EventoLog
                 return $frase('redefiniu a senha com o código enviado por e-mail');
             case 'importar':
                 return $frase('importou', Str::lower($this->moduloNome()), 'do ERP');
+            case 'sandbox':
+                return $frase('entrou no sandbox para ver o sistema como', $nome);
         }
 
         if (! $this->temRegistro()) {
@@ -331,7 +426,7 @@ class EventoLog
 
         // solicitação de prazo: pedido e decisão
         if ($tipo === 'Solicitacao_Prazo') {
-            $situacao = $this->registros->firstWhere('campo_alterado', 'situacao')?->valor_novo;
+            $situacao = $this->doPrincipal()->firstWhere('campo_alterado', 'situacao')?->valor_novo;
 
             return match (true) {
                 $acao === 'criar' => $frase('pediu um novo prazo para a', $nome),
@@ -343,14 +438,18 @@ class EventoLog
         }
 
         if ($acao === 'alterar_status') {
-            $status = $this->registros->firstWhere('campo_alterado', 'status');
+            $status = $this->doPrincipal()->firstWhere('campo_alterado', 'status');
             $novo = $status?->valor_novo;
 
             if ($tipo === 'Amostra') {
+                // a última amostra finalizada conclui o pedido
+                $pedido = $this->relacionados()->first(fn (Log $l) => $l->tipo_registro === 'Pedido' && $l->campo_alterado === 'status' && $l->valor_novo === 'fechado');
+                $concluiu = $pedido ? '· '.self::descreverRegistro('Pedido', (int) $pedido->registro_id).' concluído' : null;
+
                 return match ($novo) {
-                    'aprovada' => $frase('registrou a aprovação da amostra', $nome),
-                    'reprovada' => $frase('registrou a reprovação da amostra', $nome),
-                    'cancelada' => $frase('cancelou a amostra', $nome),
+                    'aprovada' => $frase('registrou a aprovação da amostra', $nome, $concluiu),
+                    'reprovada' => $frase('registrou a reprovação da amostra', $nome, $concluiu),
+                    'cancelada' => $frase('cancelou a amostra', $nome, $concluiu),
                     'atrasada' => $frase('marcou como atrasada a amostra', $nome, '(prazo vencido)'),
                     default => $frase('mudou o status da amostra', $nome, 'para '.$this->formatar('status', $novo)),
                 };
@@ -371,11 +470,15 @@ class EventoLog
         }
 
         if ($acao === 'criar') {
-            return $frase('cadastrou '.$this->tipoRegistroTexto(), $nome);
+            // ex.: "cadastrou o pedido 000015 com 3 amostras"
+            $criados = $this->relacionados()->where('acao', 'criar')->countBy('tipo_registro');
+            $complemento = $criados->map(fn ($n, $t) => $n.' '.(self::REGISTROS[$t][1] ?? $t).($n > 1 ? 's' : ''))->implode(' e ');
+
+            return $frase('cadastrou '.$this->tipoRegistroTexto(), $nome, $complemento ? 'com '.$complemento : null);
         }
 
         // edições
-        $campos = $this->registros->pluck('campo_alterado')->filter()->unique()->values();
+        $campos = $this->doPrincipal()->pluck('campo_alterado')->filter()->unique()->values();
 
         if ($campos->all() === ['password']) {
             return $frase('alterou a senha '.$this->tipoRegistroTexto('de'), $nome);
@@ -405,11 +508,34 @@ class EventoLog
             ->filter(fn (Log $l) => $l->campo_alterado && ! in_array($l->campo_alterado, ['membros', 'permissoes'], true))
             ->filter(fn (Log $l) => in_array($l->acao, ['editar', 'alterar_status', 'senha_redefinida'], true))
             ->map(fn (Log $l) => [
-                'campo' => $l->campo_nome,
-                'antes' => $this->formatar($l->campo_alterado, $l->valor_anterior),
-                'depois' => $this->formatar($l->campo_alterado, $l->valor_novo),
+                'chave' => $l->campo_alterado,
+                'campo' => self::mesmoRegistro($l, $this->principal)
+                    ? $l->campo_nome
+                    : $l->campo_nome.' ('.self::descreverRegistro($l->tipo_registro, (int) $l->registro_id).')',
+                'antes' => $this->formatar($l->campo_alterado, $l->valor_anterior, $l->tipo_registro),
+                'depois' => $this->formatar($l->campo_alterado, $l->valor_novo, $l->tipo_registro),
             ])
             ->values();
+    }
+
+    /**
+     * Outros registros criados na mesma ação (ex.: as amostras do pedido):
+     * [título => [nome do campo => valor]].
+     *
+     * @return array<string, array<string, string>>
+     */
+    public function criadosJunto(): array
+    {
+        $chavePrincipal = Str::lower($this->principal->tipo_registro).'_id';
+
+        return $this->relacionados()->where('acao', 'criar')
+            ->mapWithKeys(function (Log $l) use ($chavePrincipal) {
+                $dados = json_decode((string) $l->valor_novo, true) ?: [];
+                $titulo = ucfirst(self::descreverRegistro($l->tipo_registro, (int) $l->registro_id, $dados));
+
+                return [$titulo => $this->formatarDados(array_diff_key($dados, [$chavePrincipal => true, 'codigo' => true]), $l->tipo_registro)];
+            })
+            ->all();
     }
 
     /**
@@ -451,9 +577,22 @@ class EventoLog
             return [];
         }
 
-        return collect($this->retrato())
+        return $this->formatarDados($this->retrato(), $this->principal->tipo_registro);
+    }
+
+    /**
+     * @param array<string, mixed> $dados
+     * @return array<string, string>
+     */
+    private function formatarDados(array $dados, string $tipo): array
+    {
+        return collect($dados)
             ->except(self::CAMPOS_OCULTOS)
-            ->map(fn ($valor, $campo) => $this->formatar($campo, is_scalar($valor) ? (string) $valor : json_encode($valor, JSON_UNESCAPED_UNICODE)))
+            ->map(fn ($valor, $campo) => $valor === null ? null : $this->formatar($campo, match (true) {
+                is_bool($valor) => $valor ? '1' : '0',
+                is_scalar($valor) => (string) $valor,
+                default => json_encode($valor, JSON_UNESCAPED_UNICODE),
+            }, $tipo))
             ->filter(fn ($valor) => $valor !== null)
             ->mapWithKeys(fn ($valor, $campo) => [Log::CAMPOS[$campo] ?? ucfirst(str_replace('_', ' ', $campo)) => $valor])
             ->all();
@@ -466,8 +605,8 @@ class EventoLog
      */
     public function resumo(): array
     {
-        // senha não tem valor para mostrar; campo que estava vazio mostra só o valor novo
-        $alteracoes = $this->alteracoes()->reject(fn ($a) => $a['antes'] === '••••••');
+        // senha não tem valor para mostrar; quem decidiu e quando já aparecem na própria linha
+        $alteracoes = $this->alteracoes()->reject(fn ($a) => $a['antes'] === '••••••' || in_array($a['chave'], ['aprovador_id', 'data_aprovacao'], true));
         $itens = $alteracoes->take(3)->map(fn ($a) => $a['campo'].': '.($a['antes'] === null
             ? Str::limit($a['depois'] ?? '(vazio)', 60)
             : Str::limit($a['antes'], 40).' → '.Str::limit($a['depois'] ?? '(vazio)', 40)))->values()->all();
@@ -552,13 +691,13 @@ class EventoLog
      | Valores legíveis
      * ------------------------------------------------------------------ */
 
-    public function formatar(?string $campo, ?string $valor): ?string
+    public function formatar(?string $campo, ?string $valor, ?string $tipo = null): ?string
     {
         if ($valor === null || $valor === '') {
             return null;
         }
 
-        $tipo = $this->principal->tipo_registro;
+        $tipo ??= $this->principal->tipo_registro;
 
         if ($campo === 'status') {
             return match (true) {
@@ -621,7 +760,7 @@ class EventoLog
 
     private function buscarRetrato(): array
     {
-        foreach ($this->registros as $log) {
+        foreach ($this->doPrincipal() as $log) {
             if (in_array($log->acao, ['criar', 'excluir'], true)) {
                 $dados = json_decode((string) ($log->acao === 'criar' ? $log->valor_novo : $log->valor_anterior), true);
                 if (is_array($dados)) {

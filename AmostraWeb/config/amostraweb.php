@@ -16,6 +16,13 @@ return [
     'logo_azul' => 'https://images.tcdn.com.br/files/859641/themes/653/img/settings/Lojas-360-Azul-2.png',
     'logo_laranja' => 'Imagens/logo_laranja.png',
 
+    /*
+     * Modo demonstração (AMOSTRAWEB_DEMO=true no .env), para apresentar o sistema:
+     * sem servidor de e-mail (MAIL_MAILER=log), o código de redefinição de senha aparece na tela.
+     * Nunca ligue em produção.
+     */
+    'demonstracao' => (bool) env('AMOSTRAWEB_DEMO', false),
+
     // Dias de antecedência para avisar que o prazo de avaliação está vencendo (RF030)
     'dias_alerta_prazo' => 7,
 

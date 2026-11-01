@@ -8,7 +8,6 @@ use App\Models\Amostra;
 use App\Models\Solicitacao_Prazo;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 
 /**
  * Solicitações de alteração do prazo de avaliação (RN008 / RF018 / RF019).
@@ -84,23 +83,11 @@ class SolicitacaoPrazoController extends Controller
             return back()->with('error', $motivo);
         }
 
-        DB::transaction(function () use ($request, $solicitacao) {
-            $solicitacao->update([
-                ...$request->validated(),
-                'aprovador_id' => $request->user()->id,
-                'data_aprovacao' => now(),
-            ]);
-
-            if ($solicitacao->situacao === 'aprovada') {
-                $amostra = $solicitacao->amostra;
-                $amostra->observacaoAuditoria = 'Prazo alterado por solicitação aprovada por '.$request->user()->name.'.';
-                $amostra->prazo_avaliacao = $solicitacao->novo_prazo;
-                if ($amostra->status === 'atrasada' && $solicitacao->novo_prazo->gte(today())) {
-                    $amostra->status = 'em_analise';
-                }
-                $amostra->save();
-            }
-        });
+        $solicitacao->decidir(
+            $request->user(),
+            $request->validated('situacao'),
+            $request->validated('motivo_aprovacao_reprovacao'),
+        );
 
         $texto = $solicitacao->situacao === 'aprovada' ? 'aprovada. O novo prazo já está valendo' : 'reprovada';
 

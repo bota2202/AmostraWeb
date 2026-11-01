@@ -26,7 +26,8 @@ class UsuarioExemploSeeder extends Seeder
             ['Marcos Oliveira', 'marcos.oliveira', 'representante', 2, true],
             ['Fernanda Alves', 'fernanda.alves', 'representante', 2, true],
             ['Lucas Pereira', 'lucas.pereira', 'representante', 3, true],
-            ['Patrícia Rocha', 'patricia.rocha', 'representante', 3, false],
+            // fica inativa durante a história (HistoricoSeeder)
+            ['Patrícia Rocha', 'patricia.rocha', 'representante', 3, true],
         ];
 
         foreach ($usuarios as [$nome, $codigo, $cargo, $estabelecimento, $ativo]) {

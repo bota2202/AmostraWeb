@@ -25,6 +25,7 @@
             <a href="javascript:history.back()" class="erro-botao secundario"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Voltar</a>
         </div>
     </main>
+    @include('partials.sandbox')
 </body>
 
 </html>

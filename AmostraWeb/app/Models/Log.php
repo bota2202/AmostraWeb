@@ -26,6 +26,7 @@ class Log extends Model
         'login_falhou' => 'Tentativa de acesso negada',
         'senha_codigo' => 'Código de redefinição de senha enviado',
         'senha_redefinida' => 'Senha redefinida',
+        'sandbox' => 'Visualização como outro usuário (sandbox)',
     ];
 
     // módulos que não são telas de cadastro

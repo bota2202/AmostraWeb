@@ -13,6 +13,7 @@ use App\Http\Controllers\RedefinirSenhaController;
 use App\Http\Controllers\PedidoController;
 use App\Http\Controllers\PerfilController;
 use App\Http\Controllers\ProdutoController;
+use App\Http\Controllers\SandboxController;
 use App\Http\Controllers\SolicitacaoPrazoController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
@@ -84,6 +85,10 @@ Route::middleware('auth')->group(function () {
     Route::resource('usuarios', UserController::class)->middleware('permissao:usuarios');
     Route::patch('/usuarios/{usuario}/status', [UserController::class, 'alterarStatus'])->name('usuarios.status')->middleware('permissao:usuarios,editar');
     Route::patch('/usuarios/{usuario}/senha', [UserController::class, 'alterarSenha'])->name('usuarios.senha')->middleware('permissao:usuarios,editar');
+
+    // sandbox: o administrador vê o sistema como outro usuário (só visualização)
+    Route::post('/usuarios/{usuario}/sandbox', [SandboxController::class, 'entrar'])->name('usuarios.sandbox');
+    Route::post('/sandbox/sair', [SandboxController::class, 'sair'])->name('sandbox.sair');
 
     /* ---------------- Permissões (grupos) e auditoria ---------------- */
     Route::resource('grupos', GrupoController::class)->middleware('permissao:permissoes');

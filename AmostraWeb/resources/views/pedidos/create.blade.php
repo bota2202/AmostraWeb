@@ -29,7 +29,7 @@
         <select name="cliente_id" id="cliente_id" required>
             <option value="">Selecione</option>
             @foreach ($clientes as $cliente)
-            <option value="{{ $cliente->id }}" @selected(old('cliente_id')==$cliente->id)>{{ $cliente->codigo_empresa }} - {{ $cliente->razao_social }}</option>
+            <option value="{{ $cliente->id }}" @selected(old('cliente_id', request('cliente_id'))==$cliente->id)>{{ $cliente->codigo_empresa }} - {{ $cliente->razao_social }}</option>
             @endforeach
         </select>
         @error('cliente_id')

@@ -4,6 +4,7 @@ namespace App\Http\Requests;
 
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class UpdateEstabelecimentoRequest extends FormRequest
 {
@@ -28,7 +29,7 @@ class UpdateEstabelecimentoRequest extends FormRequest
             'rua'=>['nullable','string','max:255'],
             'numero'=>['nullable','string','max:255'],
             'cep'=>['nullable','regex:/^[0-9]{5}-[0-9]{3}$/'],
-            'gestor_id'=>['nullable','integer','exists:users,id'],
+            'gestor_id' => ['nullable', 'integer', Rule::exists('users', 'id')->where('cargo', 'gestor')],
         ];
     }
 }

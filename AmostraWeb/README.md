@@ -36,11 +36,61 @@ php artisan migrate:fresh --seed
 
 > **Atenção:** `migrate:fresh` apaga todas as tabelas antes de recriar.
 
-O seed cria estabelecimentos, usuários de exemplo (admin, gestores e vendedores), clientes,
-produtos, pedidos, amostras em todos os status, solicitações de prazo e os grupos
-"Gestores" e "Vendedores". A senha dos usuários de exemplo está em
-`database/seeders/UsuarioExemploSeeder.php`. Exemplos de login: `ana.ribeiro` (administradora),
-`carla.mendes` (gestora) e `bruno.lima` (vendedor).
+O seed cria os cadastros (3 estabelecimentos, usuários, clientes, produtos e os grupos
+"Gestores" e "Vendedores") e depois **simula seis meses de uso do sistema**
+(`database/seeders/HistoricoSeeder.php`): os vendedores cadastram pedidos, registram o retorno
+dos clientes e pedem prazo, os gestores decidem, o sistema marca as amostras atrasadas. Tudo passa
+pelas regras do sistema, então o dashboard, os status e os logs ficam coerentes. As datas
+acompanham o dia em que o seed roda.
+
+Usuários de exemplo (senha `senha123`; o administrador `otavio.silva` tem senha própria):
+
+| Login | Perfil | Estabelecimento |
+|---|---|---|
+| `ana.ribeiro` | Administradora (vê tudo) | Lojas 360 Limeira |
+| `carla.mendes` | Gestora | Lojas 360 Limeira |
+| `rafael.souza` | Gestor | Campinas e Piracicaba |
+| `bruno.lima`, `juliana.costa` | Vendedores | Lojas 360 Limeira |
+| `marcos.oliveira`, `fernanda.alves` | Vendedores | Lojas 360 Campinas |
+| `lucas.pereira`, `gabriel.santos` | Vendedores | Lojas 360 Piracicaba |
+| `patricia.rocha` | Vendedora inativa (não consegue entrar) | Lojas 360 Piracicaba |
+
+### Modo demonstração
+
+Para apresentar o sistema, ligue no `.env`:
+
+```env
+AMOSTRAWEB_DEMO=true
+```
+
+Sem servidor de e-mail (`MAIL_MAILER=log`), o código do "Esqueci minha senha" aparece na tela.
+
+> Nunca ligue o modo demonstração em produção.
+
+### Sandbox (ver o sistema como outro usuário)
+
+Em **Usuários**, o administrador tem o botão <i>sandbox</i> (ícone de agente secreto) em cada linha:
+o sistema passa a aparecer exatamente como para aquele usuário (menu, telas, dados e permissões).
+Serve para conferir se as permissões estão certas. No sandbox **nada é salvo** (salvar, aprovar,
+excluir... é bloqueado) e uma faixa no rodapé mostra quem está sendo visto, com o botão
+**Sair do sandbox**. A entrada no sandbox fica registrada nos logs.
+
+### Roteiro sugerido para a apresentação
+
+1. **Login como Administradora** → Dashboard: números do dia, gráfico dos últimos 6 meses,
+   taxa de aprovação, prazos vencendo, desempenho dos vendedores e atividade recente.
+2. **Pedidos → Novo pedido**: escolha cliente, vendedor e produtos. Cada produto vira uma amostra
+   com código automático e prazo de avaliação.
+3. **Amostra**: registre "Aprovada pelo cliente" (confirmação em janela própria). Se era a última
+   amostra em aberto, o pedido é concluído sozinho.
+4. **Solicitações de prazo**: aprove uma solicitação; o prazo da amostra muda na hora.
+5. **Usuários → sandbox da Carla** (gestora): o menu mostra só a operação e os cadastros para
+   consulta (sem estabelecimentos e administração), e o dashboard só o estabelecimento dela. Saia do sandbox e entre no do **Bruno** (vendedor): só os próprios pedidos, sem acesso a
+   usuários e logs. Tente salvar algo: o sandbox bloqueia.
+6. **Logs** (como Administradora): tudo o que aconteceu, em frases; abra uma ação para ver o
+   antes e depois, quem fez, IP e navegador. Na amostra, o botão **Histórico** filtra só ela.
+7. **Permissões**: grupos com as permissões de cada módulo; os membros recebem as permissões.
+8. **Esqueci minha senha**: com o modo demonstração, o código aparece na tela.
 
 ## E-mail (redefinição de senha)
 
@@ -84,7 +134,7 @@ php artisan test
 
 Os testes usam SQLite em memória e cobrem login, permissões, escopo por perfil,
 pedidos, ciclo de vida da amostra, solicitações de prazo, importação do ERP,
-redefinição de senha, logs e a abertura de todas as telas.
+redefinição de senha, logs, dados de demonstração e a abertura de todas as telas.
 
 ## Onde fica cada coisa
 
