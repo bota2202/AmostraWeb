@@ -49,7 +49,7 @@
 .filtro select:focus {
     outline: none;
     border-color: var(--foco);
-    box-shadow: 0 0 0 3px rgba(37, 106, 172, 0.2);
+    box-shadow: 0 0 0 3px rgba(31, 111, 197, 0.2);
 }
 
 .filtro-acoes {

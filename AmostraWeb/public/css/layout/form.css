@@ -39,7 +39,7 @@
 }
 
 .form-titulo-secao > i {
-    color: var(--laranja-texto);
+    color: var(--vermelho-texto);
 }
 
 .form-grupo label {
@@ -81,7 +81,7 @@
 .form-grupo textarea:focus {
     outline: none;
     border-color: var(--foco);
-    box-shadow: 0 0 0 3px rgba(37, 106, 172, 0.2);
+    box-shadow: 0 0 0 3px rgba(31, 111, 197, 0.2);
 }
 
 .form-grupo input[readonly],
@@ -126,7 +126,7 @@
 .label-checkbox input[type="checkbox"] {
     width: 18px;
     height: 18px;
-    accent-color: var(--laranja-marca-escuro);
+    accent-color: var(--vermelho-marca);
     cursor: pointer;
 }
 

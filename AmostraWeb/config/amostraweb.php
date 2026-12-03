@@ -12,9 +12,9 @@ $crud = ['visualizar', 'criar', 'editar', 'excluir'];
 
 return [
     'name' => 'AmostraWeb',
-    'empresa' => 'Lojas 360',
-    'logo_azul' => 'https://images.tcdn.com.br/files/859641/themes/653/img/settings/Lojas-360-Azul-2.png',
-    'logo_laranja' => 'Imagens/logo_laranja.png',
+    'empresa' => 'SENAI',
+    'logo_azul' => 'Imagens/logo_senai_azul.svg',     // para fundo claro
+    'logo_branca' => 'Imagens/logo_senai_branco.svg', // para fundo azul
 
     /*
      * Modo demonstração (AMOSTRAWEB_DEMO=true no .env), para apresentar o sistema:

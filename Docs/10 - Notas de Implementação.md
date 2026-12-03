@@ -112,6 +112,7 @@ Aprovada, Reprovada e Cancelada são finais.
 
 - Interface em português, com mensagens de validação e páginas de erro (403, 404, 419, 429, 500, 503) traduzidas.
 - Todas as combinações de cores de texto têm contraste mínimo de 4,5:1 (WCAG AA).
+  Botões e itens em vermelho usam sempre texto branco.
 - Navegação completa por teclado (foco visível, link "Pular para o conteúdo", abas com setas),
   leitores de tela (rótulos, títulos em ordem, erros ligados aos campos, mensagens anunciadas)
   e preferência de "reduzir movimento".
@@ -119,6 +120,28 @@ Aprovada, Reprovada e Cancelada são finais.
 - Login limitado a 5 tentativas por minuto por usuário e IP.
 - Ações importantes (aprovar, reprovar, cancelar, inativar, excluir) pedem confirmação numa janela
   do próprio sistema (popup acessível por teclado), não no alerta do navegador.
+
+---
+
+## Identidade visual (RN021)
+
+O sistema usa a identidade do SENAI: azul, vermelho, branco e preto.
+
+| Cor | Valor | Uso |
+|---|---|---|
+| Azul SENAI | `#004a8d` | títulos, links, painel do login e do perfil |
+| Azul escuro | `#002f5c` | faixas e fundos escuros |
+| Vermelho SENAI | `#e30613` | botões, item ativo do menu, destaques (texto branco) |
+| Vermelho escuro | `#b3050f` | hover dos botões |
+| Vermelho para texto | `#c00510` | texto em vermelho sobre fundo claro |
+| Branco | `#ffffff` | fundos e texto sobre azul/vermelho |
+| Preto | `#000000` | texto principal |
+
+- As cores ficam em `public/css/layout/root.css` (variáveis `--azul-marca*`, `--vermelho-marca*`, `--vermelho-texto*`).
+- As cores de situação (verde, vermelho de erro, laranja de alerta) continuam separadas das cores da marca.
+- Logotipos em `public/Imagens`: `logo_senai_azul.svg` (fundo claro: topo e páginas de erro) e
+  `logo_senai_branco.svg` (fundo azul: login e perfil). Os caminhos ficam em `config/amostraweb.php`
+  (`logo_azul` e `logo_branca`); para usar o arquivo oficial do manual de marca, basta trocar os arquivos.
 
 ---
 

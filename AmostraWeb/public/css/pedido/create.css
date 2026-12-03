@@ -21,7 +21,7 @@
 }
 
 .itens-cabecalho h2 > i {
-    color: var(--laranja-texto);
+    color: var(--vermelho-texto);
 }
 
 .itens-cabecalho p {
@@ -93,10 +93,10 @@
     gap: 8px;
     margin-top: 10px;
     padding: 9px 16px;
-    border: 1.5px dashed var(--laranja-texto);
+    border: 1.5px dashed var(--vermelho-texto);
     border-radius: 8px;
-    background-color: var(--alerta-fundo);
-    color: var(--laranja-texto-escuro);
+    background-color: var(--vermelho-fundo);
+    color: var(--vermelho-texto-escuro);
     font-family: inherit;
     font-weight: 600;
     font-size: 0.9rem;
@@ -104,7 +104,7 @@
 }
 
 .adicionar-item:hover {
-    background-color: #ffeedd;
+    background-color: #fbd9dc;
 }
 
 .dica-campo {

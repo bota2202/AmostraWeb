@@ -25,7 +25,7 @@ main{
     width: 60%;
     border-radius: 14px;
     overflow: hidden;
-    box-shadow: 0 20px 50px rgba(13, 59, 102, 0.15);
+    box-shadow: 0 20px 50px rgba(0, 74, 141, 0.15);
 }
 
 main > section#section_esquerda_login{
@@ -120,7 +120,7 @@ main > section#section_direita_login > form input::placeholder{
 
 main > section#section_direita_login > form input:focus{
     outline: none;
-    border-color: var(--laranja-marca);
+    border-color: var(--vermelho-marca);
     background-color: var(--branco);
 }
 
@@ -129,8 +129,8 @@ main > section#section_direita_login > form button{
     height: 46px;
     border: none;
     border-radius: 8px;
-    background-color: var(--laranja-marca);
-    color: var(--azul-marca-escuro);
+    background-color: var(--vermelho-marca);
+    color: var(--branco);
     font-weight: 700;
     font-size: 1rem;
     font-weight: 600;
@@ -139,7 +139,7 @@ main > section#section_direita_login > form button{
 }
 
 main > section#section_direita_login > form button:hover{
-    background-color: var(--laranja-marca-claro);
+    background-color: var(--vermelho-marca-escuro);
 }
 
 main > section#section_direita_login > form button:active{

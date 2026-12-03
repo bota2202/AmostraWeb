@@ -24,7 +24,7 @@
             <span class="sr-only">Abrir menu</span>
         </button>
         <a href="{{ route('dashboard') }}" class="logo-topo">
-            <img src="{{ config('amostraweb.logo_azul') }}" alt="{{ config('amostraweb.empresa') }} - ir para o início">
+            <img src="{{ asset(config('amostraweb.logo_azul')) }}" alt="{{ config('amostraweb.empresa') }} - ir para o início">
         </a>
         <p class="titulo-modulo">@yield('texto')</p>
         <a href="{{ route('perfil') }}" class="avatar-topo" title="Meu perfil">

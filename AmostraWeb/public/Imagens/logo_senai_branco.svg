@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 100" role="img" aria-label="SENAI">
+  <!-- shortcut: logotipo SENAI desenhado em código (texto + faixas); troque pelo arquivo oficial do manual de marca quando tiver -->
+  <defs>
+    <mask id="faixas">
+      <rect width="340" height="100" fill="#fff"/>
+      <rect y="34" width="340" height="5" fill="#000"/>
+      <rect y="52" width="340" height="5" fill="#000"/>
+      <rect y="70" width="340" height="5" fill="#000"/>
+    </mask>
+  </defs>
+  <text x="170" y="88" text-anchor="middle" textLength="330" lengthAdjust="spacingAndGlyphs"
+        font-family="'Arial Black', 'Helvetica Neue', Arial, sans-serif" font-weight="900" font-style="italic"
+        font-size="96" fill="#ffffff" mask="url(#faixas)">SENAI</text>
+</svg>

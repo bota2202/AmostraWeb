@@ -12,7 +12,7 @@
 
 <body>
     <main class="erro">
-        <img src="{{ config('amostraweb.logo_azul') }}" alt="{{ config('amostraweb.empresa') }}" class="erro-logo">
+        <img src="{{ asset(config('amostraweb.logo_azul')) }}" alt="{{ config('amostraweb.empresa') }}" class="erro-logo">
         <p class="erro-codigo" aria-hidden="true">@yield('codigo')</p>
         <h1>@yield('titulo')</h1>
         <p class="erro-mensagem">@yield('mensagem')</p>

@@ -140,7 +140,7 @@ redefinição de senha, logs, dados de demonstração e a abertura de todas as t
 
 | O quê | Onde |
 |---|---|
-| Nome, logos, módulos e permissões padrão | `config/amostraweb.php` |
+| Nome, logos (SENAI), módulos e permissões padrão | `config/amostraweb.php` |
 | Regras de cada entidade | `app/Models` (ex.: `Amostra::alterarStatus`, `Pedido::visivelPara`) |
 | Logs automáticos (com IP) | `app/Models/Concerns/Auditavel.php` e `app/Models/Log.php` |
 | Código sequencial (000001…) | `app/Models/Concerns/GeraCodigoSequencial.php` |
@@ -148,5 +148,5 @@ redefinição de senha, logs, dados de demonstração e a abertura de todas as t
 | Importação CSV do ERP | `app/Services/Importacao` |
 | Menu lateral | `app/View/Composers/MenuComposer.php` |
 | Traduções (pt-BR) | `lang/pt_BR` |
-| Estilos e cores | `public/css/layout` (cores em `root.css`) |
+| Estilos e cores (identidade SENAI) | `public/css/layout` (cores em `root.css`; ver Docs/10) |
 | Comportamentos comuns (abas, máscaras, menu) | `public/js/app.js` |

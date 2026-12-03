@@ -20,7 +20,7 @@
 }
 
 .modulo[open] {
-    border-color: #f6c491;
+    border-color: #f5a3a7;
 }
 
 .modulo > summary {
@@ -48,7 +48,7 @@
     height: 32px;
     border-radius: 8px;
     background-color: var(--alerta-fundo);
-    color: var(--laranja-texto);
+    color: var(--vermelho-texto);
     font-size: 0.9rem;
 }
 
@@ -144,7 +144,7 @@
 .acao-icones a:hover,
 .acao-icones button:hover {
     background-color: var(--cinza-claro);
-    color: var(--laranja-texto);
+    color: var(--vermelho-texto);
 }
 
 .acao-icones button.excluir:hover {
@@ -161,7 +161,7 @@ label.acao {
     width: 18px;
     height: 18px;
     margin: 0;
-    accent-color: var(--laranja-marca-escuro);
+    accent-color: var(--vermelho-marca);
     cursor: pointer;
 }
 
@@ -182,14 +182,14 @@ label.acao {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    color: var(--laranja-texto);
+    color: var(--vermelho-texto);
     font-weight: 600;
     font-size: 0.85rem;
     text-decoration: none;
 }
 
 .link-adicionar:hover {
-    color: var(--laranja-texto-escuro);
+    color: var(--vermelho-texto-escuro);
 }
 
 .vazio-modulo {
@@ -266,7 +266,7 @@ label.acao {
 .busca-membros input:focus {
     outline: none;
     border-color: var(--azul-info);
-    box-shadow: 0 0 0 3px rgba(37, 106, 172, 0.15);
+    box-shadow: 0 0 0 3px rgba(31, 111, 197, 0.15);
 }
 
 .lista-membros {
@@ -291,12 +291,12 @@ label.acao {
 }
 
 .membro:hover {
-    border-color: #f6c491;
+    border-color: #f5a3a7;
 }
 
 .membro:has(input:checked) {
-    border-color: var(--laranja-marca);
-    background-color: #fff6ec;
+    border-color: var(--vermelho-marca);
+    background-color: #fdecee;
 }
 
 .membro[hidden] {
@@ -307,7 +307,7 @@ label.acao {
     width: 18px;
     height: 18px;
     margin: 0;
-    accent-color: var(--laranja-marca-escuro);
+    accent-color: var(--vermelho-marca);
 }
 
 .avatar-mini {
@@ -362,7 +362,7 @@ label.acao {
 }
 
 a.chip:hover {
-    border-color: var(--laranja-marca);
+    border-color: var(--vermelho-marca);
 }
 
 .chip .avatar-mini {
@@ -376,5 +376,5 @@ a.chip:hover {
 }
 
 .chip.chip-grupo > i {
-    color: var(--laranja-texto);
+    color: var(--vermelho-texto);
 }

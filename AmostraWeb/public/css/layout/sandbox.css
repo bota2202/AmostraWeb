@@ -17,7 +17,7 @@
     padding: 10px 10px 10px 18px;
     border-radius: 999px;
     background-color: var(--azul-marca-escuro);
-    box-shadow: 0 12px 30px rgba(8, 41, 72, 0.35);
+    box-shadow: 0 12px 30px rgba(0, 47, 92, 0.35);
     color: var(--branco);
     font-family: "Segoe UI", Roboto, Arial, sans-serif;
     font-size: 0.9rem;
@@ -25,7 +25,7 @@
 }
 
 .sandbox-faixa > i {
-    color: var(--laranja-marca);
+    color: var(--branco);
     font-size: 1.1rem;
 }
 
@@ -37,19 +37,19 @@
     padding: 8px 16px;
     border: none;
     border-radius: 999px;
-    background-color: var(--laranja-marca);
-    color: var(--azul-marca-escuro);
+    background-color: var(--vermelho-marca);
+    color: var(--branco);
     font: inherit;
     font-weight: 700;
     cursor: pointer;
 }
 
 .sandbox-faixa button:hover {
-    background-color: var(--laranja-marca-claro);
+    background-color: var(--vermelho-marca-escuro);
 }
 
 .sandbox-faixa button:focus-visible {
-    outline: 3px solid var(--laranja-marca-claro);
+    outline: 3px solid var(--branco);
     outline-offset: 2px;
 }
 

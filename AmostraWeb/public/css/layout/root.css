@@ -4,17 +4,16 @@
    contraste mínimo de 4,5:1 (WCAG AA).
    ========================================================= */
 :root {
-    /* marca */
-    --azul-marca: #0d3b66;
-    --azul-marca-claro: #256aac;
-    --azul-marca-escuro: #082948;
-    --laranja-marca: #fe8a1e;
-    --laranja-marca-escuro: #e37711;
-    --laranja-marca-claro: #ffa64d;
+    /* marca (identidade SENAI: azul, vermelho, branco e preto) */
+    --azul-marca: #004a8d;
+    --azul-marca-claro: #1f6fc5;
+    --azul-marca-escuro: #002f5c;
+    --vermelho-marca: #e30613;        /* fundo de botões/destaques, sempre com texto branco */
+    --vermelho-marca-escuro: #b3050f; /* hover */
 
-    /* laranja para TEXTO sobre fundo claro (o laranja da marca não tem contraste) */
-    --laranja-texto: #b45309;
-    --laranja-texto-escuro: #9a4a07;
+    /* vermelho para TEXTO sobre fundo claro */
+    --vermelho-texto: #c00510;
+    --vermelho-texto-escuro: #9a0410;
 
     /* neutros */
     --cinza-claro: #f5f6f8;
@@ -22,7 +21,7 @@
     --cinza-borda-forte: #c5cbd3;
     --cinza-texto: #5c6470;
     --cinza-placeholder: #646c79;
-    --texto: #1a1a1a;
+    --texto: #000000;
     --branco: #ffffff;
 
     /* situações (texto / fundo) */
@@ -38,8 +37,8 @@
     --neutro-fundo: #f0f1f3;
 
     /* foco do teclado */
-    --foco: #256aac;
+    --foco: #1f6fc5;
 
-    --box-shadow: 0 20px 50px rgba(13, 59, 102, 0.15);
+    --box-shadow: 0 20px 50px rgba(0, 74, 141, 0.15);
     --raio: 8px;
 }

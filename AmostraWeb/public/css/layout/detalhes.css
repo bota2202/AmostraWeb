@@ -40,7 +40,7 @@
 
 .card-secao > h2 > i,
 .card-secao > h3 > i {
-    color: var(--laranja-texto);
+    color: var(--vermelho-texto);
     font-size: 0.95rem;
 }
 
@@ -51,13 +51,13 @@
     gap: 6px;
     font-size: 0.85rem;
     font-weight: 600;
-    color: var(--laranja-texto);
+    color: var(--vermelho-texto);
     text-decoration: none;
 }
 
 .h3-acao:hover,
 .h3-acao:focus-visible {
-    color: var(--laranja-texto-escuro);
+    color: var(--vermelho-texto-escuro);
     text-decoration: underline;
 }
 
@@ -130,7 +130,7 @@
 .label-input select:focus {
     outline: none;
     border-color: var(--foco);
-    box-shadow: 0 0 0 3px rgba(37, 106, 172, 0.2);
+    box-shadow: 0 0 0 3px rgba(31, 111, 197, 0.2);
 }
 
 .label-input select {
@@ -241,15 +241,15 @@
     font-family: inherit;
     font-weight: 700;
     font-size: 0.88rem;
-    color: var(--azul-marca-escuro);
-    background-color: var(--laranja-marca);
+    color: var(--branco);
+    background-color: var(--vermelho-marca);
     cursor: pointer;
     text-decoration: none;
     transition: background-color 0.15s ease;
 }
 
 .botao-card:hover {
-    background-color: var(--laranja-marca-claro);
+    background-color: var(--vermelho-marca-escuro);
 }
 
 .botao-card.verde {
@@ -320,7 +320,7 @@
 .aba[aria-selected="true"],
 .aba[aria-current="page"] {
     color: var(--azul-marca);
-    border-bottom-color: var(--laranja-marca);
+    border-bottom-color: var(--vermelho-marca);
 }
 
 .aba > .contador-aba {

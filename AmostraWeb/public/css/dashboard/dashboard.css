@@ -29,9 +29,9 @@
 }
 
 .card-resumo:hover {
-    border-color: var(--laranja-marca);
+    border-color: var(--vermelho-marca);
     transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(13, 59, 102, 0.08);
+    box-shadow: 0 8px 20px rgba(0, 74, 141, 0.08);
 }
 
 .card-resumo strong {
@@ -113,19 +113,19 @@
 }
 
 .painel > h2 > i {
-    color: var(--laranja-texto);
+    color: var(--vermelho-texto);
 }
 
 .painel-acao {
     margin-left: auto;
-    color: var(--laranja-texto);
+    color: var(--vermelho-texto);
     font-size: 0.85rem;
     font-weight: 600;
     white-space: nowrap;
 }
 
 .painel-acao:hover {
-    color: var(--laranja-texto-escuro);
+    color: var(--vermelho-texto-escuro);
 }
 
 .painel .texto-vazio {
@@ -459,8 +459,8 @@
 }
 
 .ranking li:first-child .ranking-posicao {
-    background-color: var(--laranja-marca);
-    color: var(--azul-marca-escuro);
+    background-color: var(--vermelho-marca);
+    color: var(--branco);
 }
 
 .ranking-nome {

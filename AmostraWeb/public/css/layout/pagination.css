@@ -43,12 +43,12 @@
 
 .page-item a.page-link:hover {
     background-color: var(--cinza-claro);
-    color: var(--laranja-texto);
+    color: var(--vermelho-texto);
 }
 
 .page-item.active .page-link {
-    background-color: var(--laranja-marca);
-    color: var(--azul-marca-escuro);
+    background-color: var(--vermelho-marca);
+    color: var(--branco);
     font-weight: 700;
 }
 

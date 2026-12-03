@@ -33,7 +33,7 @@ body {
 
 .erro-codigo {
     margin: 0;
-    color: var(--laranja-texto);
+    color: var(--vermelho-texto);
     font-size: 3.5rem;
     font-weight: 800;
     line-height: 1;
@@ -64,14 +64,14 @@ body {
     gap: 8px;
     padding: 10px 18px;
     border-radius: 6px;
-    background-color: var(--laranja-marca);
-    color: var(--azul-marca-escuro);
+    background-color: var(--vermelho-marca);
+    color: var(--branco);
     font-weight: 700;
     text-decoration: none;
 }
 
 .erro-botao:hover {
-    background-color: var(--laranja-marca-claro);
+    background-color: var(--vermelho-marca-escuro);
 }
 
 .erro-botao.secundario {

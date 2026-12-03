@@ -17,8 +17,8 @@
     <main>
         <section id="section_esquerda_login" aria-hidden="true">
             <div class="marca">
-                <img src="{{ asset(config('amostraweb.logo_laranja')) }}" alt="" class="logo_marca">
-                <p class="marca_slogan">Dê um 360 na sua proteção e sinalização!</p>
+                <img src="{{ asset(config('amostraweb.logo_branca')) }}" alt="{{ config('amostraweb.empresa') }}" class="logo_marca">
+                <p class="marca_slogan">Gestão do ciclo de vida das amostras</p>
             </div>
         </section>
 

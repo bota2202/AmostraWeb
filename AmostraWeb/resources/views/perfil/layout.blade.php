@@ -39,7 +39,7 @@
                 @endif
             </div>
 
-            <img src="{{ asset(config('amostraweb.logo_laranja')) }}" alt="{{ config('amostraweb.name') }}" class="logo">
+            <img src="{{ asset(config('amostraweb.logo_branca')) }}" alt="{{ config('amostraweb.empresa') }}" class="logo">
         </section>
 
         {{-- ============ LADO DIREITO ============ --}}

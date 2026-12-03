@@ -57,7 +57,7 @@ tbody tr {
 }
 
 tbody tr:hover {
-    background-color: #fdf6ee;
+    background-color: #f2f6fb;
 }
 
 /* coluna de ações: só o espaço dos ícones */
@@ -98,7 +98,7 @@ td.acoes button {
 td.acoes a:hover,
 td.acoes button:hover {
     background-color: var(--cinza-claro);
-    color: var(--laranja-texto);
+    color: var(--vermelho-texto);
 }
 
 /* =========================
